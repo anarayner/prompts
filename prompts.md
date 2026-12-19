@@ -79,3 +79,11 @@ The second version is what I want. What one or two rules in
 the Report section of team-lite would make the first answer
 come out like this? Prefer changing an existing rule over
 adding a new one. Show me the diff before saving.
+
+----------------------------
+Update the existing context.md file (keep it under 70 lines, short lists, do not touch SKILL.md):
+1. Move the "READING THE PR" section to #1 at the top.
+2. In "TICKET", specify: read the ticket, acceptance criteria and comments via Jira MCP; if Jira MCP is not connected, stop and tell me to connect it.
+3. In "OTHER REPOS", use origin/develop as the default branch (or main/master if absent) in the git grep step.
+
+Show me the updated context.md before saving.
