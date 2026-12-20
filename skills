@@ -1,0 +1,21 @@
+Step 1 - Notes file: <path>
+- Consolidate all check results from this conversation: environment, Jira, Bitbucket, Confluence, Stack Overflow, CI/CD, AWS and other, limits, recommended call sequences.
+- Where results conflict, keep the later finding and mention the earlier one.
+- Mark each fact [tested], [description] or [unverified], with the date checked.
+
+Step 2 - Skill: <path>
+1. SKILL.md (about 100 lines max)
+   - Front matter:
+     name: devspace-tools
+     description: How the Jira, Confluence, Bitbucket, Stack Overflow, CI/CD and AWS tools in this environment behave - which tool to use, parameters, limits, call sequences and gotchas. Use before writing or running anything that calls these tools.
+   - Core rules: read-only by default; the full list of write tools that must never be called unless I explicitly ask in the current conversation; never copy secrets or credentials from tool output into files - replace them with [REDACTED].
+   - Recommended call sequences: epic -> tickets -> PRs -> PR descriptions; Confluence search -> page read; ticket -> status history.
+   - Key parameters and limits per server, one line each, with a pointer to the detail file.
+   - Maintenance rule: when a tool call fails or reveals a new limit, append it to the Gotchas section of the matching file, with the date.
+2. jira.md, bitbucket.md, confluence.md, other.md
+   - Tools grouped by function; verified parameter names; page sizes and pagination; limits; what failed and the workaround.
+   - End each file with a Gotchas section.
+
+Rules:
+- Build the write-tool list from the tool descriptions available now, not only from this conversation. Don't call any write tool.
+- Facts about tools only: no project, repo, ticket, space or people names, no URLs, no secrets.
