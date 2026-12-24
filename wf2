@@ -1,0 +1,23 @@
+Two additions to the /ingest command, before its first real run: issues that have no story yet, and work in separate feature branches.
+
+Session rules: confirm this is a git repository with no uncommitted changes. Read CLAUDE.md, the project's index.md and project.md, and all files of the ingest skill first. If names, folders or rules in the existing files differ from what this prompt expects, the existing files win, except for the changes asked for here: list the differences in the plan. Tests may use one temporary folder from mktemp -d outside this repository; delete only that folder. Never push. Ask all questions in one message with the plan.
+
+A. Issues without a story
+We often discuss problems that have no story yet. Later they get their own story, or the fix goes into the PR of a story that is already open. Track them until they are resolved.
+- New record type "issue" and a page current/issues.md: what the problem is, part of the system, where and when it was discussed, what was agreed, status: open | has a story (key) | fixed (story and PR) | dropped (reason).
+- Sources: meetings, chats, emails, my own notes, and comments in Jira and PRs, when they describe a problem that no story covers. Questions still go to questions.md and ideas to ideas.md; don't put one thing in two places. The same issue from several sources is one entry with several sources.
+- With new input and in the full update, compare open issues with new and changed stories, PRs and extra work. The script lists candidates by key, part of the system, date and people; you decide. A link that no source states directly gets the "inference" mark.
+- If extra work in a PR fixes an issue, link them both ways and use the issue as the reason for that extra work. An issue is "fixed" only when the fix is in the main development branch (see B).
+- For an issue from an old meeting, first check whether it was fixed later. Fixed and dropped issues leave the page after two weeks and stay in the records.
+- /ingest sprint does not change issues.md. The report of the full update lists open issues without a story.
+
+B. Feature branches
+A team sometimes builds a feature in a separate branch and merges it into develop later.
+- Save the main development branch of each repository in project.md (usually develop; check it, ask me only if it isn't clear). Each PR record keeps its target branch.
+- A PR merged into another branch is read as usual, but marked "in branch <name>, not in develop yet". Until that branch is merged into the main development branch, don't describe the work as part of the current system.
+- When the branch is merged, remove the mark from its PRs. A PR that only carries work between branches (a feature branch into develop, develop into a release) is linked to the original PRs and is not new work or extra work. Read in it only the commits that belong to no PR you already have.
+- If a story has work in a branch but no PR yet, say so and don't treat it as missing.
+- In the sprint risks, show a separate branch that changes the same parts of the system as my stories or my team's stories.
+- If a commit is still not in the local clone after a git fetch, the branch was probably squashed or deleted: use the PR text and its list of changed files, and don't ask for another fetch.
+
+Update the skill files, the record format, kb.py and its checks, project.md and the project's index.md. Don't change CLAUDE.md or .claude/settings.json. Test on made-up data: an issue that gets its own story, an issue fixed in another story's PR, an open PR that must not close an issue, one issue mentioned in two meetings, a PR merged into a feature branch that must not close an issue, that branch merged into develop later, a commit missing after a fetch. All existing tests must still pass. Show me the plan and the changes first. After my OK write them, show me the test result, delete the test data and make one local commit.
