@@ -1,0 +1,10 @@
+Small change to the /ingest command before its first real run. My daily meeting is shared by two teams, my own and a partner team (one does frontend, the other backend), so /ingest sprint must cover both.
+
+- project.md: list the two teams with their role (my team | partner team), each with its board. Both teams may also share one board; then note how to tell their stories apart. If that isn't clear from the board, ask me once and save the answer.
+- Sprint check: read the active sprint of both teams. The sprints may have different names and dates. Keep the last check and the start of a new sprint separately for each team. If one board could not be checked, still update the other and say so. A story that is on both boards is counted once.
+- current/sprint.md: my stories first, then my team, then a section "Partner team", shorter: what changed since the last check, what is blocked, and its stories that my stories or my team's stories depend on or that touch the same parts of the system. Its other stories stay as a plain list with status.
+- Risks cover both teams. Put dependencies between the two teams first: a story that waits for the other team, or both sides changing the same interface. A dependency needs a source (a Jira link, a comment, the description) or the "inference" mark.
+- When a sprint ends, the "Previous sprint" summary is kept per team, the partner team's in 1-3 lines.
+- Everything else stays the same, including the full update: it reads the stories of both active sprints in full.
+
+Update the skill files, kb.py and its checks, and project.md. Don't change CLAUDE.md or .claude/settings.json. Test on made-up data: two teams with different sprint dates, a story on both boards, a dependency between the teams, one board that can't be read. Show me the plan and the changes first. After my OK write them, show me the test result, delete the test data and make one local commit.
